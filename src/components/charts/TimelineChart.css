@@ -1,0 +1,92 @@
+/* TimelineChart Styles */
+:root {
+  --chart-bg: #f9fafb;
+  --chart-border: #e5e7eb;
+  --chart-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  --chart-radius: 1rem;
+  
+  --chart-primary: #108fb9;
+  --chart-fill: #d1faf9;
+  --chart-text: #374151;
+  --chart-grid: #e5e7eb;
+  
+  --chart-height: 20vh;
+  --chart-padding: 1rem;
+  
+  --transition-speed: 0.3s;
+}
+
+.timeline-chart {
+  background: var(--chart-bg);
+  border-radius: var(--chart-radius);
+  border: 1px solid var(--chart-border);
+  box-shadow: var(--chart-shadow);
+  padding: var(--chart-padding);
+  margin-bottom: 1.5rem;
+  transition: transform var(--transition-speed) ease,
+              box-shadow var(--transition-speed) ease;
+}
+
+.timeline-chart:hover {
+  /* transform: translateY(-2px); */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-chart-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--chart-text);
+  margin-bottom: 0.75rem;
+}
+
+.timeline-chart-container {
+  height: var(--chart-height);
+  width: 100%;
+}
+
+/* Tooltip Custom Styles */
+.recharts-tooltip-wrapper {
+  background: white !important;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.recharts-tooltip-item {
+  color: var(--chart-text) !important;
+  font-size: 0.875rem;
+}
+
+/* Grid Lines */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--chart-grid);
+  stroke-dasharray: 3 3;
+}
+
+/* Axis Customization */
+.recharts-xaxis .recharts-text {
+  font-size: 9px;
+  fill: var(--chart-text);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  :root {
+    --chart-height: 50vh;
+    --chart-padding: 0.75rem;
+  }
+  
+  .timeline-chart-title {
+    font-size: 0.75rem;
+  }
+}
+
+/* Animation for data updates */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.timeline-chart .recharts-area {
+  animation: fadeIn 0.5s ease-in-out;
+}
